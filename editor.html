@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Editor de grafo</title>
+<link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+
+<header>
+  <span class="title">Editor de grafo</span>
+  <span class="sub" id="fileInfo"></span>
+  <label class="file-btn">Cargar plano (SVG)
+    <input type="file" id="svgInput" accept=".svg,image/svg+xml">
+  </label>
+  <label class="file-btn">Importar grafo (.json)
+    <input type="file" id="jsonInput" accept=".json,application/json">
+  </label>
+  <button id="saveJsonBtn">Guardar grafo.json</button>
+  <button id="saveJsBtn" title="Para abrir la navegación sin servidor (doble clic)">Exportar grafo-data.js</button>
+  <a class="nav-link" href="navegacion.html">Ir a navegación →</a>
+</header>
+
+<div class="layout">
+  <aside class="sidebar">
+    <div class="panel">
+      <div>
+        <h2 style="margin-bottom:8px;">Herramienta</h2>
+        <div class="tool-grid">
+          <button data-tool="add" class="active">+ Nodo</button>
+          <button data-tool="connect">Conectar</button>
+          <button data-tool="move">Mover</button>
+          <button data-tool="delete">Borrar</button>
+        </div>
+        <p class="help" id="toolHelp" style="margin-top:10px;"></p>
+      </div>
+
+      <div class="field">
+        <label for="scaleInput">Unidades del plano por metro</label>
+        <input type="number" id="scaleInput" value="100" min="0.01" step="any">
+      </div>
+
+      <p class="help warn" id="checkMsg"></p>
+
+      <div>
+        <h2 style="margin-bottom:8px;">Nodos (<span id="nodeCount">0</span>)</h2>
+        <div class="node-list" id="nodeList"></div>
+      </div>
+    </div>
+  </aside>
+
+  <div class="stage-wrap">
+    <div class="stage" id="stage">
+      <div class="zoom-layer" id="zoomLayer">
+      <div id="svgHost"></div>
+      <svg id="overlay" xmlns="http://www.w3.org/2000/svg">
+        <rect class="bg-hit" x="-100000" y="-100000" width="200000" height="200000"></rect>
+        <g id="edgeLayer"></g>
+        <g id="nodeLayer"></g>
+      </svg>
+      </div>
+      <div class="zoombtns">
+        <button type="button" class="zbtn" id="zoomIn" aria-label="Acercar" title="Acercar">+</button>
+        <button type="button" class="zbtn" id="zoomOut" aria-label="Alejar" title="Alejar">&minus;</button>
+        <button type="button" class="zbtn" id="zoomReset" aria-label="Restablecer zoom" title="Restablecer zoom">100%</button>
+      </div>
+      <div class="placeholder" id="placeholder">
+        Cargá tu plano en <b>SVG</b> para empezar a poner nodos,<br>
+        o probá el editor sobre esta cuadrícula.
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="grafo-core.js"></script>
+<script src="editor.js"></script>
+</body>
+</html>
